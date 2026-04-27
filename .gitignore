@@ -6,6 +6,12 @@
 *.swp
 .buildlog/
 .history
+.DS_Store
+.atom/
+.build/
+.svn/
+.swiftpm/
+migrate_working_dir/
 
 
 
@@ -124,6 +130,7 @@ app.*.symbols
 *.iws
 .idea/
 
+# Flutter/Dart/Pub related
 .pub-cache/
 /build/
 /coverage/
