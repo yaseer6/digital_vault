@@ -1,36 +1,31 @@
-import 'package:digital_vault/services/api_service.dart';
+import 'package:digital_vault/services/file_provider.dart';
 import 'package:digital_vault/widgets/file_info_tile.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 
-class RecentsWidget extends StatelessWidget {
-
-  const RecentsWidget({
+class RecentsList extends ConsumerWidget {
+  const RecentsList({
     super.key,
   });
 
   @override
-  Widget build(BuildContext context) {
-    return FutureBuilder(
-      future: ApiService().getRecentFiles(),
-      builder: (context, snapshot) {
-        if(!snapshot.hasData) {
-          return SliverToBoxAdapter(
-            child: LinearProgressIndicator(),
-          );
-        }
+  Widget build(BuildContext context, WidgetRef ref) {
+    final filesAsync = ref.watch(recentFilesProvider);
 
-        final files = snapshot.data!;
-
-        return SliverList(
-          delegate: SliverChildBuilderDelegate(
-            childCount: files.length,
-                (context, index) {
-              return FileInfoTile(file: files[index],);
-            },
-          ),
-        );
-      }
+    return filesAsync.when(
+      loading: () => const SliverToBoxAdapter(
+        child: LinearProgressIndicator(),
+      ),
+      error: (err, stack) => SliverToBoxAdapter(child: Text('Error: $err')),
+      data: (files) => SliverList(
+        delegate: SliverChildBuilderDelegate(
+          childCount: files.length,
+              (context, index) {
+            return FileInfoTile(file: files[index],);
+          },
+        ),
+      ),
     );
   }
 }

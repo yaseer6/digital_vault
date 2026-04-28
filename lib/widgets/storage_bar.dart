@@ -1,25 +1,21 @@
+import 'package:digital_vault/services/file_provider.dart';
 import 'package:flutter/material.dart';
-import '../services/storage_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class StorageBar extends StatelessWidget {
+class StorageBar extends ConsumerWidget {
   const StorageBar({super.key,});
 
   @override
-  Widget build(BuildContext context) {
-    return FutureBuilder(
-      future: StorageService().getStorageInfo(),
-      builder: (context, snapshot) {
-        if(!snapshot.hasData) {
-          return Center(
-            child: CircularProgressIndicator(),
-          );
-        }
+  Widget build(BuildContext context, WidgetRef ref) {
+    final storageSpace = ref.watch(storageProvider);
 
-        final data = snapshot.data!;
-
-        final String totalSize = data.totalSize;
-        final String usedSize = data.usedSize;
-        final double progress = data.usageValue;
+    return storageSpace.when(
+      loading: () => Center(child: CircularProgressIndicator(),),
+      error: (err, stack) => Text('Error: $err'),
+      data: (storage) {
+        final String totalSize = storage.totalSize;
+        final String usedSize = storage.usedSize;
+        final double progress = storage.usageValue;
 
         return Container(
           padding: const EdgeInsets.all(16),
@@ -77,7 +73,7 @@ class StorageBar extends StatelessWidget {
             ],
           ),
         );
-      }
+},
     );
   }
 }

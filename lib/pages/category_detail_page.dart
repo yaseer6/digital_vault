@@ -1,97 +1,55 @@
-import 'package:digital_vault/core/app_router.dart';
-import 'package:digital_vault/services/api_service.dart';
-import 'package:digital_vault/widgets/file_info_tile.dart';
 import 'package:flutter/material.dart';
-import '../models/file_model.dart';
+import 'package:digital_vault/core/app_router.dart';
+import 'package:digital_vault/services/file_provider.dart';
+import 'package:digital_vault/widgets/file_info_tile.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class CategoryDetailPage extends StatefulWidget {
-  final String categoryTitle;
+class CategoryDetailPage extends ConsumerWidget {
+  final String categoryName;
 
   const CategoryDetailPage({
     super.key,
-    required this.categoryTitle,
+    required this.categoryName,
   });
 
   @override
-  State<CategoryDetailPage> createState() => _CategoryDetailPageState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final files = ref.watch(categoryFilesProvider(categoryName));
 
-class _CategoryDetailPageState extends State<CategoryDetailPage> {
-  Future<List<FileModel>>? filesFuture;
-  List<FileModel> files = [];
-
-  @override
-  void initState() {
-    super.initState();
-
-    filesFuture = ApiService.fetchFiles();
-  }
-
-  List<FileModel> _filterFilesByCategory(List<FileModel> allFiles, String categoryName) {
-    switch(categoryName.toLowerCase()) {
-      case 'images':
-        return allFiles.where((file) => ['jpg', 'jpeg', 'png', 'webp', 'heic'].contains(file.fileType.toLowerCase())).toList();
-      case 'videos':
-        return allFiles.where((file) => ['mp4', 'mov', 'avi', 'mkv'].contains(file.fileType.toLowerCase())).toList();
-      case 'documents':
-        return allFiles.where((file) => ['doc', 'docx', 'xls', 'xlsx', 'pdf', 'csv', 'txt', 'zip', 'rar'].contains(file.fileType.toLowerCase())).toList();
-      case 'audio':
-        return allFiles.where((file) => ['mp3', 'wav', 'opus'].contains(file.fileType.toLowerCase())).toList();
-      default:
-        return allFiles;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context){
     return Scaffold(
-      body: FutureBuilder(
-        future: filesFuture,
-        builder: (context, snapshot) {
-          if(!snapshot.hasData) {
-            return Center(
-              child: CircularProgressIndicator(),
-            );
-          }
-
-          files = snapshot.data!;
-          final List<FileModel> filteredFiles = _filterFilesByCategory(files, widget.categoryTitle);
-
-          return CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                backgroundColor: const Color.fromRGBO(14, 26, 59, 1.0),
-                foregroundColor: Colors.white,
-                floating: true,
-                title: Text(widget.categoryTitle),
-                actions: [
-                  IconButton(
-                    onPressed: () {},
-                    icon: Icon(Icons.sort),
-                  ),
-                  IconButton(
-                    onPressed: () {},
-                    icon: Icon(Icons.search),
-                  ),
-                ],
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            backgroundColor: const Color.fromRGBO(14, 26, 59, 1.0),
+            foregroundColor: Colors.white,
+            floating: true,
+            title: Text(categoryName),
+            actions: [
+              IconButton(
+                onPressed: () {},
+                icon: Icon(Icons.sort),
               ),
-
-              filteredFiles.isEmpty
-                  ? _buildEmptyState(context)
-                  : SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: 8,),
-                sliver: SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                      childCount: filteredFiles.length,
-                          (context, index) {
-                        return FileInfoTile(file: filteredFiles[index],);
-                      }
-                  ),
-                ),
+              IconButton(
+                onPressed: () {},
+                icon: Icon(Icons.search),
               ),
             ],
-          );
-        },
+          ),
+
+          files.isEmpty
+              ? _buildEmptyState(context)
+              : SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 8,),
+            sliver: SliverList(
+              delegate: SliverChildBuilderDelegate(
+                  childCount: files.length,
+                      (context, index) {
+                    return FileInfoTile(file: files[index],);
+                  }
+              ),
+            ),
+          ),
+        ],
       ),
       floatingActionButton: files.isEmpty? null : FloatingActionButton(
         backgroundColor: const Color.fromRGBO(30, 50, 65, 1.0),
@@ -122,7 +80,7 @@ class _CategoryDetailPageState extends State<CategoryDetailPage> {
             ),
             const SizedBox(height: 16),
             Text(
-              'No files in ${widget.categoryTitle}',
+              'No files in $categoryName',
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,

@@ -60,7 +60,7 @@ class HomeContent extends StatelessWidget {
           padding: EdgeInsets.symmetric(
             horizontal: 16,
           ),
-          sliver: CategoryWidget(),
+          sliver: CategoryList(),
         ),
         const SliverPadding(
           padding: EdgeInsets.all(16.0),
@@ -75,7 +75,7 @@ class HomeContent extends StatelessWidget {
           padding: EdgeInsets.symmetric(
             horizontal: 12,
           ),
-          sliver: RecentsWidget(),
+          sliver: RecentsList(),
         ),
       ],
     );

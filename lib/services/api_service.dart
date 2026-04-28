@@ -47,7 +47,7 @@ class ApiService {
     }
   }
 
-  static Future<List<FileModel>> fetchFiles() async {
+  Future<List<FileModel>> fetchFiles() async {
     // if(_isCached) return _cachedFiles;
 
     try {

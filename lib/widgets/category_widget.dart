@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'category_tile.dart';
 
-class CategoryWidget extends StatelessWidget {
-  const CategoryWidget({ super.key });
+class CategoryList extends StatelessWidget {
+  const CategoryList({ super.key });
 
   @override
   Widget build(BuildContext context) {
@@ -46,8 +46,8 @@ class CategoryWidget extends StatelessWidget {
           backgroundColor: Color.fromRGBO(244, 67, 54, 0.05),
         ),
         const CategoryTile(
-          icon: Icons.more_vert,
-          title: 'More',
+          icon: Icons.all_inbox,
+          title: 'All',
           iconColor: Color.fromRGBO(139, 195, 74, 1.0),
           backgroundColor: Color.fromRGBO(139, 195, 74, 0.05),
         ),

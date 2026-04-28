@@ -1,12 +1,14 @@
 import 'package:digital_vault/services/api_service.dart';
+import 'package:digital_vault/services/file_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
 import '../models/file_model.dart';
 
 enum FileAction { share, delete, rename }
 
-class FileInfoTile extends StatefulWidget {
+class FileInfoTile extends ConsumerWidget {
   final FileModel file;
 
   const FileInfoTile({
@@ -15,49 +17,26 @@ class FileInfoTile extends StatefulWidget {
   });
 
   @override
-  State<FileInfoTile> createState() => _FileInfoTileState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final currentlyOpeningId = ref.watch(openingFileIdProvider);
+    final isThisFileLoading = currentlyOpeningId == file.fileId;
 
-class _FileInfoTileState extends State<FileInfoTile> with WidgetsBindingObserver {
-  bool _isOpening = false;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && _isOpening) {
-      setState(() => _isOpening = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () async {
-        if(_isOpening) return;
+        if(currentlyOpeningId != null) return;
 
-        setState(() {
-          _isOpening = true;
-        });
+        ref.read(openingFileIdProvider.notifier).state = file.fileId;
 
         try {
-          await ApiService().downloadAndOpenFile(widget.file.fileName, widget.file.downloadUrl!);
+          await ApiService().downloadAndOpenFile(file.fileName, file.downloadUrl!);
         } catch (e) {
           if(context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text("Failed to open file")),
             );
           }
+        } finally {
+          ref.read(openingFileIdProvider.notifier).state = null;
         }
       },
       child: Container(
@@ -74,21 +53,21 @@ class _FileInfoTileState extends State<FileInfoTile> with WidgetsBindingObserver
               height: 60,
               width: 60,
               decoration: BoxDecoration(
-                color: widget.file.getIconColor().withAlpha(26),
+                color: file.getIconColor().withAlpha(26),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Stack(
                 children: [
                   Opacity(
-                    opacity: _isOpening? 0.3: 1.0,
+                    opacity: isThisFileLoading? 0.3: 1.0,
                     child: FaIcon(
-                      widget.file.getIcon(),
-                      color: widget.file.getIconColor(),
+                      file.getIcon(),
+                      color: file.getIconColor(),
                       size: 28,
                     ),
                   ),
 
-                  if(_isOpening)
+                  if(isThisFileLoading)
                     SizedBox(
                       height: 24,
                       width: 24,
@@ -105,9 +84,9 @@ class _FileInfoTileState extends State<FileInfoTile> with WidgetsBindingObserver
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(widget.file.fileName, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.bold)),
+                  Text(file.fileName, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.bold)),
                   Text(
-                    '${widget.file.getFileSize()} • ${DateFormat('hh:mm d-MM-yyyy').format(widget.file.uploadedAt!)}',
+                    '${file.getFileSize()} • ${DateFormat('hh:mm d-MM-yyyy').format(file.uploadedAt!)}',
                     style: const TextStyle(
                       color: Colors.grey,
                       fontSize: 12,

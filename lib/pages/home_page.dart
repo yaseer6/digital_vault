@@ -1,9 +1,6 @@
 import 'package:digital_vault/pages/upload_file_page.dart';
-import 'package:digital_vault/services/api_service.dart';
 import 'package:digital_vault/widgets/home_content.dart';
 import 'package:flutter/material.dart';
-
-import '../models/file_model.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({ super.key });
@@ -14,13 +11,11 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   late final List<Widget> content = [HomeContent(), UploadFilePage()];
-  // late final Future<List<FileModel>> filesFuture;
   int _currentIndex = 0;
 
   @override
   void initState() {
     super.initState();
-    // filesFuture = ApiService.fetchFiles();
   }
 
   @override
@@ -53,10 +48,6 @@ class _HomePageState extends State<HomePage> {
             label: '',
             icon: Icon(Icons.drive_folder_upload),
           ),
-          // BottomNavigationBarItem(
-          //   label: '',
-          //   icon: Icon(Icons.settings),
-          // )
         ],
       ),
     );

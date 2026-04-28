@@ -16,7 +16,7 @@ class AppRouter {
         return MaterialPageRoute(builder: (context) => const UploadFilePage());
       case categoryDetail:
         final categoryTitle = settings.arguments as String;
-        return MaterialPageRoute(builder: (context) => CategoryDetailPage(categoryTitle: categoryTitle));
+        return MaterialPageRoute(builder: (context) => CategoryDetailPage(categoryName: categoryTitle));
       default:
         return MaterialPageRoute(
           builder: (context) => Scaffold(
