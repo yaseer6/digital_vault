@@ -1,7 +1,7 @@
-import 'package:digital_vault/core/app_router.dart';
+import 'package:digital_vault/app/app_router.dart';
 import 'package:flutter/material.dart';
 
-import '../../models/file_model.dart';
+import '../../../shared/models/file_model.dart';
 
 class CategoryTile extends StatelessWidget {
   final IconData icon;

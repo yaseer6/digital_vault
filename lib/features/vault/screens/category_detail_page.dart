@@ -1,9 +1,10 @@
-import 'package:digital_vault/models/file_model.dart';
 import 'package:flutter/material.dart';
-import 'package:digital_vault/core/app_router.dart';
-import 'package:digital_vault/services/file_provider.dart';
-import 'package:digital_vault/widgets/home/file_info_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../shared/models/file_model.dart';
+import '../../../../app/app_router.dart';
+import '../../../shared/provider/file_provider.dart';
+import '../widgets/file_info_tile.dart';
 
 class CategoryDetailPage extends ConsumerStatefulWidget {
   final Category category;

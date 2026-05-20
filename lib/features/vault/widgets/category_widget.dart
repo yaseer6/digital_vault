@@ -1,7 +1,7 @@
-import 'package:digital_vault/models/file_model.dart';
 import 'package:flutter/material.dart';
 
 import 'category_tile.dart';
+import '../../../../shared/models/file_model.dart';
 
 class CategoryList extends StatelessWidget {
   const CategoryList({ super.key });

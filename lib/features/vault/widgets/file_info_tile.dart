@@ -1,10 +1,11 @@
-import 'package:digital_vault/services/api_service.dart';
-import 'package:digital_vault/services/file_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
-import '../../models/file_model.dart';
+
+import '../../../shared/models/file_model.dart';
+import '../../../core/services/api_service.dart';
+import '../../../shared/provider/file_provider.dart';
 
 enum FileAction { share, delete, rename }
 

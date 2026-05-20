@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/gestures.dart';
-import '../features/auth/models/auth_model.dart';
-import '../features/auth/providers/auth_provider.dart';
-import '../features/auth/widgets/forgot_password_form.dart';
-import '../features/auth/widgets/login_form.dart';
-import '../features/auth/widgets/otp_verification_form.dart';
-import '../features/auth/widgets/reset_password_form.dart';
-import '../features/auth/widgets/signup_form.dart';
+import '../models/auth_model.dart';
+import '../providers/auth_provider.dart';
+import '../widgets/forgot_password_form.dart';
+import '../widgets/login_form.dart';
+import '../widgets/otp_verification_form.dart';
+import '../widgets/reset_password_form.dart';
+import '../widgets/signup_form.dart';
 
 class AuthPage extends ConsumerStatefulWidget {
   const AuthPage({ super.key });

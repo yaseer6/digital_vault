@@ -1,14 +1,15 @@
-import 'package:digital_vault/widgets/home/recents_widget.dart';
-import 'package:digital_vault/widgets/home/storage_bar.dart';
-import 'package:digital_vault/widgets/vault_search_delegate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'category_widget.dart';
+import '../widgets/category_widget.dart';
+import '../widgets/recents_widget.dart';
+import '../widgets/storage_bar.dart';
+import '../widgets/vault_search_delegate.dart';
 
-class HomeContent extends ConsumerWidget {
 
-  const HomeContent({super.key,});
+class VaultDashboard extends ConsumerWidget {
+
+  const VaultDashboard({super.key,});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

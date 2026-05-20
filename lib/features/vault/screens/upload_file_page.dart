@@ -1,11 +1,13 @@
-import 'package:digital_vault/models/file_model.dart';
-import 'package:digital_vault/services/api_service.dart';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import '../services/file_provider.dart';
-import 'dart:io';
+
+import '../../../../shared/models/file_model.dart';
+import '../../../../core/services/api_service.dart';
+import '../../../shared/provider/file_provider.dart';
 
 class UploadFilePage extends ConsumerStatefulWidget {
   const UploadFilePage({super.key});

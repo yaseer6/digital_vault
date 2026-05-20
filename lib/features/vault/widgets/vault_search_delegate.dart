@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../services/file_provider.dart';
-import 'home/file_info_tile.dart';
+import '../../../shared/provider/file_provider.dart';
+import 'file_info_tile.dart';
 
 class VaultSearchDelegate extends SearchDelegate {
   final WidgetRef ref;

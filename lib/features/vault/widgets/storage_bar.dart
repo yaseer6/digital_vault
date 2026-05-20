@@ -1,6 +1,7 @@
-import 'package:digital_vault/services/file_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../shared/provider/file_provider.dart';
 
 class StorageBar extends ConsumerWidget {
   const StorageBar({super.key,});

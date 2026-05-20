@@ -1,8 +1,8 @@
-import 'package:digital_vault/services/storage_service.dart';
+import 'package:digital_vault/core/services/storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:storage_space/storage_space.dart';
-import 'api_service.dart';
+import '../../core/services/api_service.dart';
 import '../models/file_model.dart';
 
 

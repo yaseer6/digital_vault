@@ -1,9 +1,13 @@
-import 'package:digital_vault/pages/upload_file_page.dart';
-import 'package:digital_vault/services/file_provider.dart';
-import 'package:digital_vault/widgets/home/home_content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../profile/screens/profile_page.dart';
+import '../../trash/screens/trash_page.dart';
+import '../../vault/screens/upload_file_page.dart';
+import '../../vault/screens/vault_dashboard.dart';
+
+import '../../../shared/provider/file_provider.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({ super.key });
@@ -21,9 +25,8 @@ class _HomePageState extends ConsumerState<HomePage> {
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
-        final currentIndexR = ref.read(navigationIndexProvider);
 
-        if (currentIndexR != 0) {
+        if (currentIndex != 0) {
           ref.read(navigationIndexProvider.notifier).state = 0;
         } else {
           SystemNavigator.pop();
@@ -39,8 +42,10 @@ class _HomePageState extends ConsumerState<HomePage> {
             return IndexedStack(
               index: currentIndex,
               children: [
-                HomeContent(),
+                VaultDashboard(),
                 UploadFilePage(),
+                TrashPage(),
+                ProfilePage(),
               ],
             );
           },
@@ -60,6 +65,14 @@ class _HomePageState extends ConsumerState<HomePage> {
             const BottomNavigationBarItem(
               label: '',
               icon: Icon(Icons.drive_folder_upload),
+            ),
+            const BottomNavigationBarItem(
+              label: '',
+              icon: Icon(Icons.restore_from_trash_outlined),
+            ),
+            const BottomNavigationBarItem(
+              label: '',
+              icon: Icon(Icons.person_outlined),
             ),
           ],
         ),

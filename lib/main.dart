@@ -1,14 +1,16 @@
-import 'package:digital_vault/features/auth/models/auth_model.dart';
-import 'package:digital_vault/features/auth/providers/auth_provider.dart';
-import 'package:digital_vault/pages/auth_page.dart';
-import 'package:digital_vault/pages/home_page.dart';
 import 'package:flutter/material.dart';
-import 'package:digital_vault/core/app_router.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'package:amplify_flutter/amplify_flutter.dart';
 import 'package:amplify_auth_cognito/amplify_auth_cognito.dart';
 import 'amplifyconfiguration.dart';
+
+import 'package:digital_vault/features/auth/models/auth_model.dart';
+import 'package:digital_vault/features/auth/providers/auth_provider.dart';
+import 'package:digital_vault/features/auth/screens/auth_page.dart';
+import 'package:digital_vault/features/home/screens/home_page.dart';
+import 'package:digital_vault/app/app_router.dart';
 
 void main() async {
   await dotenv.load(fileName: '.env');
