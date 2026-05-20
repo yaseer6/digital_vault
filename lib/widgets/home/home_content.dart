@@ -1,15 +1,17 @@
-import 'package:digital_vault/widgets/recents_widget.dart';
-import 'package:digital_vault/widgets/storage_bar.dart';
+import 'package:digital_vault/widgets/home/recents_widget.dart';
+import 'package:digital_vault/widgets/home/storage_bar.dart';
+import 'package:digital_vault/widgets/vault_search_delegate.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'category_widget.dart';
 
-class HomeContent extends StatelessWidget {
+class HomeContent extends ConsumerWidget {
 
   const HomeContent({super.key,});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(
@@ -34,7 +36,7 @@ class HomeContent extends StatelessWidget {
                 padding: const EdgeInsets.all(12.0),
                 child: Column(
                   children: [
-                    _buildHeader(),
+                    _buildHeader(context, ref),
                     SizedBox(height: 12,),
                     StorageBar(),
                     SizedBox(height: 8,),
@@ -81,7 +83,7 @@ class HomeContent extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context, WidgetRef ref) {
     return Row(
       children: [
         const Text.rich(
@@ -104,7 +106,12 @@ class HomeContent extends StatelessWidget {
         ),
         const Spacer(),
         IconButton(
-          onPressed: () {},
+          onPressed: () {
+            showSearch(
+              context: context,
+              delegate: VaultSearchDelegate(ref),
+            );
+          },
           icon: const Icon(Icons.search),
           color: Colors.white,
           iconSize: 28,

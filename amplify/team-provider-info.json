@@ -1,0 +1,20 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-digitalvault-dev-ce896-authRole",
+      "UnauthRoleArn": "arn:aws:iam::980061999829:role/amplify-digitalvault-dev-ce896-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::980061999829:role/amplify-digitalvault-dev-ce896-authRole",
+      "Region": "eu-west-2",
+      "DeploymentBucketName": "amplify-digitalvault-dev-ce896-deployment",
+      "UnauthRoleName": "amplify-digitalvault-dev-ce896-unauthRole",
+      "StackName": "amplify-digitalvault-dev-ce896",
+      "StackId": "arn:aws:cloudformation:eu-west-2:980061999829:stack/amplify-digitalvault-dev-ce896/95d87b00-5280-11f1-b6fe-02d78447c4f7",
+      "AmplifyAppId": "d2s4u7q4yb4ty2"
+    },
+    "categories": {
+      "auth": {
+        "digitalvaultc8f82269": {}
+      }
+    }
+  }
+}

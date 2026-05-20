@@ -1,11 +1,14 @@
 import 'package:digital_vault/core/app_router.dart';
 import 'package:flutter/material.dart';
 
+import '../../models/file_model.dart';
+
 class CategoryTile extends StatelessWidget {
   final IconData icon;
   final String title;
   final Color iconColor;
   final Color backgroundColor;
+  final Category category;
 
   const CategoryTile({
     super.key,
@@ -13,6 +16,7 @@ class CategoryTile extends StatelessWidget {
     required this.icon,
     required this.iconColor,
     required this.backgroundColor,
+    required this.category,
   });
 
   @override
@@ -22,7 +26,7 @@ class CategoryTile extends StatelessWidget {
         Navigator.pushNamed(
           context,
           AppRouter.categoryDetail,
-          arguments: title,
+          arguments: category,
         );
       },
       child: Container(

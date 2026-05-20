@@ -1,6 +1,7 @@
+import 'package:flutter/material.dart';
+import 'package:digital_vault/models/file_model.dart';
 import 'package:digital_vault/pages/category_detail_page.dart';
 import 'package:digital_vault/pages/upload_file_page.dart';
-import 'package:flutter/material.dart';
 import '../pages/home_page.dart';
 
 class AppRouter {
@@ -15,8 +16,8 @@ class AppRouter {
       case uploadFile:
         return MaterialPageRoute(builder: (context) => const UploadFilePage());
       case categoryDetail:
-        final categoryTitle = settings.arguments as String;
-        return MaterialPageRoute(builder: (context) => CategoryDetailPage(categoryName: categoryTitle));
+        final category = settings.arguments as Category;
+        return MaterialPageRoute(builder: (context) => CategoryDetailPage(category: category));
       default:
         return MaterialPageRoute(
           builder: (context) => Scaffold(

@@ -65,7 +65,7 @@ class ApiService {
         _isCached = true;
         return _cachedFiles;
       } else {
-        // print('Server Error: ${response.statusCode}');
+        print('Server Error: ${response.statusCode}');
         return [];
       }
     } catch (err) {
@@ -101,16 +101,13 @@ class ApiService {
 
   Future<List<FileModel>> getRecentFiles() async {
     try {
-      final response = await http.get(Uri.parse('$_baseUrl/files')); // Your AWS URL
-      if (response.statusCode == 200) {
-        List<dynamic> body = jsonDecode(response.body);
-        List<FileModel> files = body.map((json) => FileModel.fromJson(json)).toList();
+      final files = await fetchFiles();
 
-        // Sort by date (newest first) and take the first 5
-        files.sort((a, b) => b.uploadedAt!.compareTo(a.uploadedAt!));
-        return files.take(5).toList();
-      }
-      return [];
+      if(files.isEmpty) return [];
+
+      // Sort by date (newest first) and take the first 5
+      files.sort((a, b) => b.uploadedAt!.compareTo(a.uploadedAt!));
+      return files.take(5).toList();
     } catch (e) {
       return [];
     }

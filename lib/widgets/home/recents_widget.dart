@@ -1,5 +1,5 @@
 import 'package:digital_vault/services/file_provider.dart';
-import 'package:digital_vault/widgets/file_info_tile.dart';
+import 'package:digital_vault/widgets/home/file_info_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

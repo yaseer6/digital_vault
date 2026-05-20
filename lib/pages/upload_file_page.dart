@@ -2,18 +2,19 @@ import 'package:digital_vault/models/file_model.dart';
 import 'package:digital_vault/services/api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import '../services/file_provider.dart';
 import 'dart:io';
 
-import 'package:font_awesome_flutter/font_awesome_flutter.dart'; // Needed for File objects
-
-class UploadFilePage extends StatefulWidget {
+class UploadFilePage extends ConsumerStatefulWidget {
   const UploadFilePage({super.key});
 
   @override
-  State<UploadFilePage> createState() => _UploadFilePageState();
+  ConsumerState<UploadFilePage> createState() => _UploadFilePageState();
 }
 
-class _UploadFilePageState extends State<UploadFilePage> {
+class _UploadFilePageState extends ConsumerState<UploadFilePage> {
   FileModel? _selectedFile;
   String? _filePath;
   bool _isUploading = false;
@@ -42,12 +43,21 @@ class _UploadFilePageState extends State<UploadFilePage> {
 
   @override
   Widget build(BuildContext context) {
+    final navIndex = ref.watch(navigationIndexProvider);
+    final bool isTab = navIndex == 1;
+
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leading: !isTab
+          ? IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => Navigator.pop(context),
+          )
+            : null,
         title: const Text('Upload to Vault'),
         backgroundColor: const Color.fromRGBO(14, 26, 59, 1.0),
         foregroundColor: Colors.white,
-        // automaticallyImplyLeading: false,
       ),
       body: Padding(
         padding: const EdgeInsets.all(24.0),
@@ -148,6 +158,11 @@ class _UploadFilePageState extends State<UploadFilePage> {
     if (response != null && response['uploadUrl'] != null) {
       final file = File(_filePath!);
       final success = await apiService.uploadToS3(response['uploadUrl'], file);
+
+      if(success) {
+        ref.invalidate(allFilesProvider);
+        ref.invalidate(recentFilesProvider);
+      }
 
       if(mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
