@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../auth/providers/auth_provider.dart';
 import '../widgets/profile_page_menu_item.dart';
 
 class ProfilePageMenu extends StatelessWidget {
-  const ProfilePageMenu({super.key});
+  final WidgetRef ref;
+
+  const ProfilePageMenu({
+    super.key,
+    required this.ref,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -16,40 +23,47 @@ class ProfilePageMenu extends StatelessWidget {
       child: Column(
         children: [
 
-          const ProfilePageMenuItem(
+          ProfilePageMenuItem(
             icon: Icons.edit_outlined,
-            title: 'Edit Profile',
+            title: 'Edit profile',
+            onTrailingPressed: () {},
           ),
 
           const Divider(thickness: 0.5,height: 0,),
 
-          const ProfilePageMenuItem(
+          ProfilePageMenuItem(
             icon: Icons.lock,
-            title: 'Add Pin',
+            title: 'Change password',
+            onTrailingPressed: () {},
           ),
 
           const Divider(thickness: 0.5,height: 0,),
 
-          const ProfilePageMenuItem(
+          ProfilePageMenuItem(
             icon: Icons.settings_outlined,
             title: 'Settings',
+            onTrailingPressed: () {},
           ),
 
           const Divider(thickness: 0.5,height: 0,),
 
-          const ProfilePageMenuItem(
+          ProfilePageMenuItem(
             icon: Icons.person_add_sharp,
             title: 'Invite a friend',
+            onTrailingPressed: () {},
           ),
 
           const Divider(thickness: 0.5,height: 0,),
 
-          const ProfilePageMenuItem(
+          ProfilePageMenuItem(
             icon: Icons.logout,
             title: 'Logout',
             arrowIcon: false,
             iconColor: Colors.red,
-            titleColor: Colors.red,
+            textColor: Colors.red,
+            onTrailingPressed: () {
+              ref.read(authProvider.notifier).logout();
+            },
           ),
         ],
       ),

@@ -5,45 +5,41 @@ class ProfilePageMenuItem extends StatelessWidget {
   final String title;
   final bool arrowIcon;
   final Color iconColor;
-  final Color titleColor;
+  final Color textColor;
+  final VoidCallback onTrailingPressed;
 
   const ProfilePageMenuItem({
     super.key,
     required this.icon,
     required this.title,
+    required this.onTrailingPressed,
     this.arrowIcon = true,
     this.iconColor = const Color.fromRGBO(0, 0, 200, 1.0),
-    this.titleColor = const Color.fromRGBO(0, 0, 0, 1),
+    this.textColor = const Color.fromRGBO(0, 0, 0, 1),
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Padding(
       padding: const EdgeInsets.symmetric(
           horizontal: 20.0,
           vertical: 10.0
       ),
-      child: Row(
-        children: [
-          Icon(
-            icon,
-            color: iconColor,
-          ),
-          SizedBox(width: 20),
-          Text(
-            title,
-            style: TextStyle(
-              color: titleColor,
-              fontWeight: FontWeight.w500,
+      child: ListTile(
+        leading: Icon(
+          icon,
+          color: iconColor,
+        ),
+        title: Text(
+          title,
+        ),
+        textColor: textColor,
+        trailing: !arrowIcon
+            ? null
+            : IconButton(
+              onPressed: onTrailingPressed,
+              icon: Icon(Icons.keyboard_arrow_right_outlined),
             ),
-          ),
-          Spacer(),
-          IconButton(
-            onPressed: () {},
-            icon: arrowIcon ? Icon(Icons.arrow_forward_ios) : Icon(null),
-            iconSize: 16,
-          ),
-        ],
       ),
     );
   }

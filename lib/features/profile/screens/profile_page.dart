@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../widgets/profile_page_menu.dart';
 
-class ProfilePage extends StatelessWidget {
+class ProfilePage extends ConsumerWidget {
   const ProfilePage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      // backgroundColor: Color.fromRGBO(236, 235, 235, 1.0),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: SizedBox(
@@ -42,7 +42,7 @@ class ProfilePage extends StatelessWidget {
               // user name
 
               Text(
-                'Yaseer Intikhab',
+                'username',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
               ),
 
@@ -55,14 +55,14 @@ class ProfilePage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
-                  'abc1234567890@gmail.com',
+                  'user.email@email.com',
                   style: TextStyle(color: Color.fromRGBO(18, 18, 165, 1.0)),
                 ),
               ),
 
               //profile_page_menu
 
-              ProfilePageMenu(),
+              ProfilePageMenu(ref: ref,),
             ],
           ),
         ),
