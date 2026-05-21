@@ -1,26 +1,73 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/profile_page_menu.dart';
+
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Profile'),
-      ),
-      body: ListView(
-        children: [
-          ListTile(
-            leading: CircleAvatar(
-              child: Container(color: Colors.blue,),
-            ),
-            title: Text('UserName'),
-            subtitle: Text('user.email@email.com'),
-            trailing: Icon(Icons.keyboard_arrow_right_outlined),
+      // backgroundColor: Color.fromRGBO(236, 235, 235, 1.0),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        child: SizedBox(
+          width: double.infinity,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+
+              // user profile pic
+
+              Stack(
+                alignment: Alignment.bottomRight,
+                children: [
+                  CircleAvatar(
+                    radius: 80,
+                  ),
+                  Container(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Color.fromRGBO(38, 38, 186, 1.0),
+                    ),
+                    child: IconButton(
+                        onPressed: () {},
+                        icon: Icon(Icons.edit_outlined,),
+                        color: Colors.white
+                    ),
+                  ),
+                ],
+              ),
+
+              // user name
+
+              Text(
+                'Yaseer Intikhab',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+              ),
+
+              // user email
+
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                decoration: BoxDecoration(
+                  color: Color.fromRGBO(174, 192, 239, 1.0),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  'abc1234567890@gmail.com',
+                  style: TextStyle(color: Color.fromRGBO(18, 18, 165, 1.0)),
+                ),
+              ),
+
+              //profile_page_menu
+
+              ProfilePageMenu(),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 }
+
