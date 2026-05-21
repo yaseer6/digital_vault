@@ -48,6 +48,17 @@ class AuthNotifier extends Notifier<AuthState> {
     }
   }
 
+  Future<void> logout() async {
+    try {
+      await AuthService().signOut();
+
+      state = state.copyWith(authStatus: AuthStatus.unauthenticated, requestStatus: RequestStatus.success);
+
+    } on AuthFailure catch (e) {
+      state = state.copyWith(requestStatus: RequestStatus.error, failure: e);
+    }
+  }
+
   late final String email1;
 
   void signup({
@@ -130,8 +141,6 @@ class AuthNotifier extends Notifier<AuthState> {
       state = state.copyWith(requestStatus: RequestStatus.error, failure: e);
     }
   }
-
-  void logout() {}
 
   void goToLogin() {
     state = state.copyWith(flow: AuthFlow.login);
