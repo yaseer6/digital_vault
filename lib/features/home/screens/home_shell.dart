@@ -50,31 +50,41 @@ class _HomePageState extends ConsumerState<HomePage> {
             );
           },
         ),
-        bottomNavigationBar: BottomNavigationBar(
-          selectedFontSize: 0,
-          unselectedFontSize: 0,
-          currentIndex: currentIndex,
-          onTap: (index) {
-            ref.read(navigationIndexProvider.notifier).state = index;
-          },
-          items: [
-            const BottomNavigationBarItem(
-              label: '',
-              icon: Icon(Icons.home),
-            ),
-            const BottomNavigationBarItem(
-              label: '',
-              icon: Icon(Icons.drive_folder_upload),
-            ),
-            const BottomNavigationBarItem(
-              label: '',
-              icon: Icon(Icons.restore_from_trash_outlined),
-            ),
-            const BottomNavigationBarItem(
-              label: '',
-              icon: Icon(Icons.person_outlined),
-            ),
-          ],
+        bottomNavigationBar: Container(
+          decoration: BoxDecoration(
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withAlpha(40),
+                blurRadius: 12,
+                spreadRadius: 1,
+                offset: Offset(0, -0.5), // top shadow effect
+              ),
+            ],
+          ),
+          child: NavigationBar(
+            selectedIndex: currentIndex,
+            onDestinationSelected: (index) {
+              ref.read(navigationIndexProvider.notifier).state = index;
+            },
+            destinations: [
+              const NavigationDestination(
+                label: '',
+                icon: Icon(Icons.home),
+              ),
+              const NavigationDestination(
+                label: '',
+                icon: Icon(Icons.drive_folder_upload),
+              ),
+              const NavigationDestination(
+                label: '',
+                icon: Icon(Icons.restore_from_trash_outlined),
+              ),
+              const NavigationDestination(
+                label: '',
+                icon: Icon(Icons.person_outlined),
+              ),
+            ],
+          ),
         ),
       ),
     );
