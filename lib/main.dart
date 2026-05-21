@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,12 +10,16 @@ import 'amplifyconfiguration.dart';
 import 'package:digital_vault/features/auth/models/auth_model.dart';
 import 'package:digital_vault/features/auth/providers/auth_provider.dart';
 import 'package:digital_vault/features/auth/screens/auth_page.dart';
-import 'package:digital_vault/features/home/screens/home_page.dart';
+import 'package:digital_vault/features/home/screens/home_shell.dart';
 import 'package:digital_vault/app/app_router.dart';
 
 void main() async {
   await dotenv.load(fileName: '.env');
   await _configureAmplify();
+
+  // SystemChrome.setEnabledSystemUIMode(
+  //   SystemUiMode.edgeToEdge,
+  // );
 
   runApp(
     const ProviderScope(
@@ -45,6 +50,17 @@ class MyApp extends ConsumerWidget {
         appBarTheme: const AppBarTheme(
           backgroundColor: Color.fromRGBO(14, 26, 59, 1.0),
           foregroundColor: Color.fromRGBO(255, 255, 255, 1.0),
+
+          // systemOverlayStyle: SystemUiOverlayStyle(
+          //   statusBarColor: Colors.transparent,
+          //
+          //   // statusBarIconBrightness: Brightness.light,
+          //   // statusBarBrightness: Brightness.dark,
+          //
+          //   systemNavigationBarColor: Color.fromRGBO(245, 245, 245, 1),
+          //   systemNavigationBarIconBrightness: Brightness.dark,
+          //   systemNavigationBarDividerColor: Color.fromRGBO(245, 245, 245, 0.5),
+          // ),
         ),
         inputDecorationTheme: InputDecorationTheme(
           hintStyle: TextStyle(color: Colors.white60),
@@ -61,6 +77,22 @@ class MyApp extends ConsumerWidget {
               borderRadius: BorderRadius.circular(8),
             ),
           ),
+        ),
+        navigationBarTheme: NavigationBarThemeData(
+          iconTheme: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.selected)) {
+              return const IconThemeData(color: Color.fromRGBO(18, 42, 108, 1),);
+            }
+
+            return const IconThemeData(color: Color.fromRGBO(18, 42, 108, 0.5),);
+          }),
+
+          indicatorColor: Color.fromRGBO(18, 42, 108, 0.05),
+          indicatorShape: CircleBorder(),
+
+          backgroundColor: Colors.white,
+          labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
+          height: 60
         ),
       ),
     );
